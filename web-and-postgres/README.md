@@ -7,11 +7,11 @@ It uses two circuits:
 | Circuit | What it does here |
 | --- | --- |
 | [circuit-nginx](https://github.com/conn3xorg/circuit-nginx) v0.3.0 | Installs nginx, serves `index.html` on port 80, and opens the port in firewalld or ufw if either is running. |
-| [circuit-postgres](https://github.com/conn3xorg/circuit-postgres) v0.3.0 | Adds the PostgreSQL project's own repository, installs PostgreSQL 18, creates the `app` role with your password and the `app` database it owns. |
+| [circuit-postgres](https://github.com/conn3xorg/circuit-postgres) v0.6.2 | Adds the PostgreSQL project's own repository, installs PostgreSQL 18, creates the `app` role with your password and the `app` database it owns. |
 
 ## Before you start
 
-- Conn3x v0.20.0 or later, [installed](https://docs.conn3x.org/install).
+- Conn3x v0.28.0 or later, [installed](https://docs.conn3x.org/install).
 - A Linux server running Rocky Linux, RHEL, AlmaLinux, Fedora, Debian or Ubuntu, with systemd. Use one you can afford to change, such as a fresh cloud VM. This README uses `203.0.113.10`; put your server's address in its place.
 - SSH access with a key, as `root` or as a user with passwordless sudo.
 - Outbound HTTPS from the server to `apt.postgresql.org` or `download.postgresql.org`.
@@ -138,7 +138,7 @@ The apply took 32 seconds. The PostgreSQL package was the slow part, at 15 secon
 
 ## Want the database on its own server?
 
-Give the two modules different hosts. On the database module, set `listen_addresses` to the database server's private address and add an `hba` rule for your web servers, as in the [circuit-postgres usage](https://github.com/conn3xorg/circuit-postgres/tree/v0.3.0#usage). Then open port 5432 to the web servers only, with [circuit-firewall](https://github.com/conn3xorg/circuit-firewall). This project doesn't test that layout.
+Give the two modules different hosts. On the database module, set `listen_addresses` to the database server's private address and add an `hba` rule for your web servers, as in the [circuit-postgres usage](https://github.com/conn3xorg/circuit-postgres/tree/v0.6.2#usage). Then open port 5432 to the web servers only, with [circuit-firewall](https://github.com/conn3xorg/circuit-firewall). This project doesn't test that layout.
 
 ## What it costs
 
