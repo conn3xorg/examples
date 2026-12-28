@@ -14,7 +14,7 @@ module "web" {
 }
 
 module "postgres" {
-  source = "github.com/conn3xorg/circuit-postgres?ref=v0.3.0"
+  source = "github.com/conn3xorg/circuit-postgres?ref=v0.6.2"
 
   hosts                = var.hosts
   ssh_user             = var.ssh_user
