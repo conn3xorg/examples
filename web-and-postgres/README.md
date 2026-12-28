@@ -67,13 +67,12 @@ Your app connects to `postgresql://app:PASSWORD@127.0.0.1:5432/app`. From the se
 
 ## What the plan looks like
 
-This is from a real run, against a Rocky Linux 10 test container on `127.0.0.1:2302`. On Debian or Ubuntu, a few resource names and paths change: the repository is `apt.postgresql.org` and the config lives in `/etc/postgresql/18/main`.
+This is from a real run, against a Rocky Linux 10 test container on `127.0.0.1:44899`. On Debian or Ubuntu, a few resource names and paths change: the repository is `apt.postgresql.org` and the config lives in `/etc/postgresql/18/main`.
 
 ```text
   # module.postgres.conn3x_command.postgres__check["app1"] will be created
   # module.postgres.conn3x_command.postgres__database["app1/app"] will be created
   # module.postgres.conn3x_command.postgres__initdb["app1"] will be created
-  # module.postgres.conn3x_command.postgres__restart["app1"] will be created
   # module.postgres.conn3x_command.postgres__role["app1/app"] will be created
   # module.postgres.conn3x_command.postgres__set_password["app1/app"] will be created
   # module.postgres.conn3x_directory.postgres__conf_dir["app1"] will be created
@@ -86,6 +85,7 @@ This is from a real run, against a Rocky Linux 10 test container on `127.0.0.1:2
   # module.postgres.conn3x_repository.postgres_el__repo["app1"] will be created
   # module.postgres.conn3x_service.postgres__running["app1"] will be created
   # module.postgres.conn3x_service_action.postgres__reload["app1"] will be created
+  # module.postgres.conn3x_service_action.postgres__restart["app1"] will be created
   # module.web.conn3x_command.nginx__debian_default_site["app1"] will be created
   # module.web.conn3x_command.nginx__firewall_auto["app1/port"] will be created
   # module.web.conn3x_directory.nginx__root["app1"] will be created
