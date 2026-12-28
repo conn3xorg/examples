@@ -14,7 +14,7 @@ New to Conn3x? Start with web-server. When its second `conn3x plan` says `No cha
 
 ## What you need
 
-- Conn3x v0.20.0 or later. See [Install Conn3x](https://docs.conn3x.org/install).
+- Conn3x v0.28.0 or later. See [Install Conn3x](https://docs.conn3x.org/install).
 - A Linux server you can log in to over SSH with a key: Rocky Linux, RHEL, AlmaLinux, Fedora, Debian or Ubuntu, with systemd. A fresh cloud VM or a spare box at home both work.
 
 Each project's README walks you through the run.
